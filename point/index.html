@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실시간 타점 받기</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b1f4b;font:17px/1.55 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:24px}
+  .card{width:100%;max-width:420px;background:#fff;color:#111;border-radius:18px;padding:28px 22px;text-align:center}
+  a{display:block;padding:18px;border-radius:12px;background:#0b1f4b;color:#fff;font-size:20px;font-weight:700;text-decoration:none;margin:16px 0}
+  p{margin:0;color:#555}
+</style>
+</head>
+<body>
+<div class="card">
+  <p>문자 창이 열리면 보내기만 누르세요</p>
+  <a id="b" href="#">문자 보내기 (타점)</a>
+  <p>안 열리면 010-7578-6553 으로 '타점'</p>
+</div>
+<script>
+{
+  const KW = '타점';
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const link = 'sms:01075786553' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(KW);
+  document.getElementById('b').href = link;
+  if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) setTimeout(() => { location.href = link; }, 300);
+}
+</script>
+</body>
+</html>
