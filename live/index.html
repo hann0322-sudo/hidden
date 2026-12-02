@@ -14,12 +14,12 @@
 <body>
 <div class="card">
   <p>문자 창이 열리면 보내기만 누르세요</p>
-  <a id="b" href="#">문자 보내기 (히든1)</a>
-  <p>안 열리면 010-7578-6553 으로 '히든1'</p>
+  <a id="b" href="#">문자 보내기 (타점)</a>
+  <p>안 열리면 010-7578-6553 으로 '타점'</p>
 </div>
 <script>
 {
-  const KW = '히든1';
+  const KW = '타점';
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   const link = 'sms:01075786553' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(KW);
   document.getElementById('b').href = link;
